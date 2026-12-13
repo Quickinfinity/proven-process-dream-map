@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proven Process Dream Map v8.0</title>
+<title>Proven Process Dream Map v8.1</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -453,7 +453,13 @@ body {
 .inner-board .c.blank { cursor:default; }
 .inner-board .c.blank:hover { transform:none; box-shadow:none; border-color:rgba(0,0,0,0.06); }
 /* Inner station cell labels use the same .n / .d typography as outer cells */
-.deed-proof { margin:8px 0 0; padding:8px 10px; background:rgba(230,126,34,0.10); border-left:3px solid var(--find); border-radius:4px; }
+.deed-nav { position:absolute; top:50%; transform:translateY(-50%); width:30px; height:44px; border:none; cursor:pointer; background:rgba(15,15,35,0.07); color:#555; font-size:26px; line-height:1; display:flex; align-items:center; justify-content:center; z-index:4; transition:background 0.15s,color 0.15s; padding:0; }
+  .deed-nav:hover { background:rgba(15,15,35,0.18); color:var(--dark); }
+  .deed-prev { left:0; border-radius:0 6px 6px 0; }
+  .deed-next { right:0; border-radius:6px 0 0 6px; }
+  .deed-counter { font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:#aaa; text-align:center; padding:0 0 8px; }
+  .deed-nav[hidden] { display:none!important; }
+  .deed-proof { margin:8px 0 0; padding:8px 10px; background:rgba(230,126,34,0.10); border-left:3px solid var(--find); border-radius:4px; }
   .deed-proof .dp-lbl { display:block; font-family:'JetBrains Mono',monospace; font-size:7.5px; letter-spacing:1.4px; text-transform:uppercase; color:var(--find); margin-bottom:3px; }
   .deed-proof .dp-val { font-family:'DM Sans',sans-serif; font-size:11px; font-weight:600; color:var(--dark); line-height:1.45; }
   .deed-block { margin:7px 0 0; }
@@ -677,7 +683,7 @@ body {
 <div class="header">
   <h1>Proven Process Dream Map</h1>
   <div class="tagline">Revenue Journey Architecture</div>
-  <div class="version">v8.0 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-13 ET &middot; Board 2 is a board of proof squares</div>
+  <div class="version">v8.1 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-13 ET &middot; Step card to card with &lsaquo; &rsaquo; or the arrow keys</div>
 </div>
 
 <div class="tabs">
@@ -1525,6 +1531,8 @@ body {
 <div class="modal-bg" id="deedModal" onclick="if(event.target.id==='deedModal')closeDeed()">
   <div class="deed" id="deedCard">
     <button type="button" class="deed-close" onclick="closeDeed()" aria-label="Close">&times;</button>
+    <button type="button" class="deed-nav deed-prev" onclick="deedStep(-1)" aria-label="Previous card">&lsaquo;</button>
+    <button type="button" class="deed-nav deed-next" onclick="deedStep(1)" aria-label="Next card">&rsaquo;</button>
     <div class="deed-top">
       <div class="ribbon">Title Deed</div>
       <div class="pname" id="deed-name">Property</div>
@@ -1544,12 +1552,13 @@ body {
     <div class="deed-block" id="deed-canon"><span class="db-lbl">From the Canon</span><div class="db-body" id="deed-canon-body"></div></div>
     <div class="note" id="deed-note">Vision-stage values. To be priced in next session.</div>
     <div class="deed-assets" id="deed-assets"></div>
+    <div class="deed-counter" id="deed-counter"></div>
   </div>
 </div>
 
 <div class="footer">
   <div class="brands">The Concrete Protector &bull; Warrior Equipment &bull; Sanitred &bull; Scientific Concrete Polishing</div>
-  Proven Process Dream Map &middot; v8.0 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-13 ET &middot; v8.0 (Board 2 Build Plan v1-2): Board 2 becomes a board of proof squares. All 40 cells -- 36 squares + 4 level-check corners -- carry a proof the client shows and open the title-deed card; the bottom side is the Incredible Business Owner Program in orange, mirroring how Part 1 lays out Discovery, with an orange watermark across row 10 and side labels outside the board (TCP Dealer, Flooring Installation Company, TCP Dealer Pro). The 12 authored stations keep their ladder text; every other square hides those rows rather than show an unsourced value. New wording ships flagged "draft wording, pending review" -- Joe has not approved it. Part 1 and Part 3 unchanged.</div>
+  Proven Process Dream Map &middot; v8.1 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-13 ET &middot; v8.1: inside any open card, &lsaquo; and &rsaquo; (or the left/right arrow keys) step to the next card and wrap around, with a position counter. Order is the board's own ring, the same walk the player piece takes, so "next" is the next square around the board rather than the next one in the HTML. Works on Part 1, Board 2, Part 3 and the growth-ring cards. v8.0 (Board 2 Build Plan v1-2): Board 2 became a board of proof squares</div>
 
 <script>
 /* ===== TITLE-DEED MODAL ===== */
@@ -1770,7 +1779,16 @@ body {
       if (nt) { nt.textContent = ''; nt.style.display = 'none'; } }
     renderAssets(name, detail);
     document.getElementById('deedModal').classList.add('open');
+  
+    // remember this card's ring so < and > can step through it
+    { const grid = cell.closest('.board, .inner-board');
+      if (grid && window.__deedRing) {
+        const list = window.__deedRing(grid);
+        window.__deedNav = { kind:'cell', list:list, idx:list.indexOf(cell) };
+      } else { window.__deedNav = null; }
+      if (window.__deedPaintNav) window.__deedPaintNav(); }
   }
+  window.__openDeedCell = openDeed;
   window.closeDeed = function() {
     document.getElementById('deedModal').classList.remove('open');
   };
@@ -1804,6 +1822,10 @@ body {
       if (nt) { nt.textContent = ''; nt.style.display = 'none'; } }
     { const b=document.getElementById('deed-assets'); if(b) b.innerHTML=''; }
     document.getElementById('deedModal').classList.add('open');
+  
+    { const list = Object.keys(LAYER2);
+      window.__deedNav = { kind:'l2', list:list, idx:list.indexOf(key) };
+      if (window.__deedPaintNav) window.__deedPaintNav(); }
   };
 
   /* Event delegation: any .c cell click → deed (but skip non-journey classes) */
@@ -2781,6 +2803,9 @@ function switchTab(tab) {
     // Same sheet block Part 1 shows. None of the 40 names is logged yet, so it
     // honestly reports that rather than inventing rows.
     if (window.renderAssets) window.renderAssets(s.name.replace(/<br>/g,' '), '');
+    { const list = BOARD2.slice().sort(function(a,b){return a.pos-b.pos;}).map(function(x){return x.id;});
+      window.__deedNav = { kind:'b2', list:list, idx:list.indexOf(s.id) };
+      if (window.__deedPaintNav) window.__deedPaintNav(); }
     document.getElementById('deedModal').classList.add('open');
   }
   window.openInnerDeed = openInnerDeed;
@@ -3038,6 +3063,77 @@ function switchTab(tab) {
     updateButtons();
   };
 })();
+
+/* ===== CARD-TO-CARD NAVIGATION (Joe, 2026-12-13) =============================
+   Inside any open card, the < and > buttons (and the arrow keys) move to the
+   next card. The three openers live in separate scopes, so they each register
+   where they are through window.__deedNav and this layer does the stepping.
+   Board order is the board's own ring -- the same walk POS_MAP uses -- so
+   "next" means the next square around the board, not the next one in the HTML. */
+(function() {
+  // Perimeter index of a grid cell, matching POS_MAP exactly:
+  // r11c11 = 0, along the bottom to r11c1 = 10, up to r1c1 = 20, across to r1c11 = 30, down to r10c11 = 39.
+  function ringIndex(cell) {
+    const st = cell.getAttribute('style') || '';
+    const r = parseInt((st.match(/grid-row:\s*(\d+)/)  || [])[1], 10);
+    const c = parseInt((st.match(/grid-column:\s*(\d+)/) || [])[1], 10);
+    if (!r || !c) return null;
+    if (r === 11) return 11 - c;
+    if (c === 1)  return 10 + (11 - r);
+    if (r === 1)  return 20 + (c - 1);
+    if (c === 11) return 30 + (r - 1);
+    return null;   // interior cell
+  }
+  const SKIP = ['wm','int','e','luxor-cell','blank'];
+  function opensACard(cell) {
+    for (let i = 0; i < SKIP.length; i++) if (cell.classList.contains(SKIP[i])) return false;
+    const n = cell.querySelector('.n'), d = cell.querySelector('.d');
+    const t = ((n && n.textContent) || '') + ((d && d.textContent) || '');
+    return t.trim().length > 0;
+  }
+  // The clickable cells of one grid, in ring order; interior cells follow in DOM order.
+  window.__deedRing = function(grid) {
+    const all = Array.prototype.slice.call(grid.querySelectorAll('.c')).filter(opensACard);
+    return all.map(function(cell, i) { const ri = ringIndex(cell);
+                                       return { cell:cell, k: (ri === null ? 1000 + i : ri) }; })
+              .sort(function(a, b) { return a.k - b.k; })
+              .map(function(x) { return x.cell; });
+  };
+
+  window.__deedPaintNav = function() {
+    const nav = window.__deedNav;
+    const prev = document.querySelector('.deed-prev'), next = document.querySelector('.deed-next');
+    const ctr  = document.getElementById('deed-counter');
+    const n = (nav && nav.list) ? nav.list.length : 0;
+    const show = n > 1 && nav.idx >= 0;
+    if (prev) prev.hidden = !show;
+    if (next) next.hidden = !show;
+    if (ctr)  ctr.textContent = show ? (nav.idx + 1) + ' / ' + n + '  ·  ‹ › or arrow keys' : '';
+  };
+
+  window.deedStep = function(delta) {
+    const nav = window.__deedNav;
+    if (!nav || !nav.list || nav.list.length < 2 || nav.idx < 0) return;
+    const n = nav.list.length;
+    const next = ((nav.idx + delta) % n + n) % n;      // wraps both ways
+    if (nav.kind === 'cell') {
+      const cell = nav.list[next];
+      if (cell && window.__openDeedCell) window.__openDeedCell(cell);
+    } else if (nav.kind === 'b2') {
+      if (window.openInnerDeed) window.openInnerDeed(nav.list[next]);
+    } else if (nav.kind === 'l2') {
+      if (window.openLayer2Deed) window.openLayer2Deed(nav.list[next]);
+    }
+  };
+
+  document.addEventListener('keydown', function(e) {
+    const m = document.getElementById('deedModal');
+    if (!m || !m.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); window.deedStep(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); window.deedStep(-1); }
+  });
+})();
+
 </script>
 <script>
 /* Walk-the-Lap draggable floating controls v1.3 */
