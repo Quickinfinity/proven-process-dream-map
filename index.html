@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proven Process Dream Map v7.7</title>
+<title>Proven Process Dream Map v8.0</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -453,7 +453,18 @@ body {
 .inner-board .c.blank { cursor:default; }
 .inner-board .c.blank:hover { transform:none; box-shadow:none; border-color:rgba(0,0,0,0.06); }
 /* Inner station cell labels use the same .n / .d typography as outer cells */
-.inner-board-caption { font-family:'JetBrains Mono',monospace; font-size:9px; color:#888; letter-spacing:2px; text-transform:uppercase; margin-top:10px; text-align:center; }
+.deed-proof { margin:8px 0 0; padding:8px 10px; background:rgba(230,126,34,0.10); border-left:3px solid var(--find); border-radius:4px; }
+  .deed-proof .dp-lbl { display:block; font-family:'JetBrains Mono',monospace; font-size:7.5px; letter-spacing:1.4px; text-transform:uppercase; color:var(--find); margin-bottom:3px; }
+  .deed-proof .dp-val { font-family:'DM Sans',sans-serif; font-size:11px; font-weight:600; color:var(--dark); line-height:1.45; }
+  .deed-block { margin:7px 0 0; }
+  .deed-block .db-lbl { display:block; font-family:'JetBrains Mono',monospace; font-size:7.5px; letter-spacing:1.4px; text-transform:uppercase; color:#999; margin-bottom:3px; }
+  .deed-block .db-body { font-family:'DM Sans',sans-serif; font-size:10px; color:#555; line-height:1.5; }
+  .deed-block .db-body p { margin:0 0 4px; }
+  .deed-block .db-body .needs { color:#b8651a; font-style:italic; }
+  .b2-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; margin-top:8px; max-width:760px; font-family:'DM Sans',sans-serif; font-size:9px; color:#777; }
+  .b2-legend span { display:inline-flex; align-items:center; gap:5px; }
+  .b2-legend i { width:9px; height:9px; border-radius:2px; display:inline-block; flex:0 0 auto; }
+  .inner-board-caption { font-family:'JetBrains Mono',monospace; font-size:9px; color:#888; letter-spacing:2px; text-transform:uppercase; margin-top:10px; text-align:center; }
 
 /* Player piece — L-1 Shield (same flat-top orange shield as the outer board) */
 .player-piece { width:36px; height:28px; align-self:center; justify-self:center; z-index:10; pointer-events:none; transition:all 0.32s cubic-bezier(0.4,0,0.2,1); filter:drop-shadow(0 2px 4px rgba(0,0,0,0.35)); }
@@ -463,7 +474,7 @@ body {
 /* Game controls — base flex layout; placement varies by parent */
 .game-controls { display:flex; flex-direction:column; gap:10px; justify-content:center; align-items:center; padding:16px 20px; background:rgba(250,248,244,0.85); border-radius:var(--radius-md); box-shadow:var(--shadow-sm), inset 0 0 0 1px rgba(0,0,0,0.04); pointer-events:auto; max-width:560px; margin:14px auto; }
 /* Inside the inner board, occupy the empty 9x9 interior */
-.inner-board > .game-controls { grid-row:2 / 11; grid-column:2 / 11; max-width:none; margin:0; z-index:6; }
+.inner-board > .game-controls:not(.game-controls-floating) { grid-row:2 / 11; grid-column:2 / 11; max-width:none; margin:0; z-index:6; }
 /* Floating placement: controls sit in the dead center of an outer board so the whole perimeter stays visible while clicking. */
 .game-controls.game-controls-floating { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(0.6); transform-origin:center center; z-index:50; margin:0; max-width:320px; background:rgba(250,248,244,0.94); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:0 8px 28px rgba(0,0,0,0.28), inset 0 0 0 1px rgba(0,0,0,0.06); }
 .game-controls.game-controls-floating .game-controls-title{cursor:move;}
@@ -666,7 +677,7 @@ body {
 <div class="header">
   <h1>Proven Process Dream Map</h1>
   <div class="tagline">Revenue Journey Architecture</div>
-  <div class="version">v7.7 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-12 ET &middot; I-Market is the red corner; next square orange again</div>
+  <div class="version">v8.0 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-13 ET &middot; Board 2 is a board of proof squares</div>
 </div>
 
 <div class="tabs">
@@ -1061,62 +1072,68 @@ body {
 <div class="layer2-wrap">
 
   <div class="layer2-intro">
-    The <strong>L2 Growth Path</strong> as an inner board. Same 11&times;11 grid, same shape as the outer Part 1 board. Four corners mark lap milestones. <strong>Click any colored station</strong> to open its title deed. Place the player and walk the lap &mdash; the <strong>shield changes colour and number at every level corner</strong>: L-1 orange &rarr; L-2 green &rarr; L-3 &rarr; L-4 yellow.
+    <strong>Part 2 &mdash; the proof board.</strong> Board 2 is about <strong>doing, not learning</strong>: every square is a result the client shows, and the four corners are the level checks. The bottom side, starting at the red <strong>I-Market</strong> GO corner, is the <strong>Incredible Business Owner Program</strong> in orange &mdash; laid out the way Part 1's bottom side is Discovery. <strong>Click any square or corner</strong> to open its card. Place the player and walk the lap &mdash; the <strong>shield changes colour and number at every level corner</strong>: L-1 orange &rarr; L-2 green &rarr; L-3 &rarr; L-4 yellow.
   </div>
 
   <div class="inner-board-outer">
+  <div class="outside-label outside-top" style="color:var(--yellow);">T C P &nbsp; D E A L E R</div>
+  <div class="board-main-row">
+  <div class="outside-label outside-side outside-left" style="color:var(--green);font-size:13px;letter-spacing:5px;">F L O O R I N G &nbsp; I N S T A L L A T I O N &nbsp; C O M P A N Y</div>
   <div class="inner-board-frame">
   <div class="inner-board" id="innerBoardGrid">
 
     <!-- ===== TR / TL / BL / BR corners (non-clickable labels) ===== -->
-    <div class="c cn" style="grid-row:1;grid-column:1;background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="n" style="color:var(--dark);">L3<br>Dealer</div><div class="d" style="color:rgba(0,0,0,0.55);">$250K&ndash;$500K</div></div>
-    <div class="c cn" style="grid-row:1;grid-column:11;background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="n" style="color:var(--dark);">L4<br>Dealer Pro</div><div class="d" style="color:rgba(0,0,0,0.55);">$500K&ndash;$750K</div></div>
-    <div class="c cn" style="grid-row:11;grid-column:1;background:linear-gradient(135deg,#1b8745,var(--green));"><div class="n">L2<br>Contractor</div><div class="d">$10K&ndash;$250K</div></div>
-    <div class="c cn" style="grid-row:11;grid-column:11;background:linear-gradient(135deg,var(--red),var(--red-light));"><div class="n">I-Market</div><div class="d">GO</div></div>
+    <!-- interior watermark, mirroring Part 1's DISCOVER -->
+    <div class="wm" style="grid-row:10;grid-column:2;grid-column-end:11;"><div class="wm-text" style="font-size:13px;color:var(--find);">I - B U S I N E S S &nbsp; O W N E R &nbsp; P R O G R A M</div></div>
+
+    <div class="c cn" data-station="l3" style="grid-row:1;grid-column:1;background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="n" style="color:var(--dark);">L3<br>Dealer</div><div class="d" style="color:rgba(0,0,0,0.55);">$250K&ndash;$500K</div></div>
+    <div class="c cn" data-station="l4" style="grid-row:1;grid-column:11;background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="n" style="color:var(--dark);">L4<br>Dealer Pro</div><div class="d" style="color:rgba(0,0,0,0.55);">$500K&ndash;$750K</div></div>
+    <div class="c cn" data-station="l2" style="grid-row:11;grid-column:1;background:linear-gradient(135deg,#1b8745,var(--green));"><div class="n">L2<br>Contractor</div><div class="d">$10K&ndash;$250K</div></div>
+    <div class="c cn" data-station="imarket" style="grid-row:11;grid-column:11;background:linear-gradient(135deg,var(--red),var(--red-light));"><div class="n">I-Market</div><div class="d">GO</div></div>
 
     <!-- ===== TOP ROW (row 1) YELLOW / Pulse: cols 2-10, stations at pos 22/25/28 (cols 3, 6, 9) ===== -->
-    <div class="c blank" style="grid-row:1;grid-column:2;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c" data-station="scoreboard" style="grid-row:1;grid-column:3;"><div class="s" style="background:var(--yellow);"></div><div class="n" style="color:var(--yellow-dark);">The<br>Scoreboard</div><div class="d">Pulse</div></div>
-    <div class="c blank" style="grid-row:1;grid-column:4;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c blank" style="grid-row:1;grid-column:5;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c" data-station="leads" style="grid-row:1;grid-column:6;"><div class="s" style="background:var(--yellow);"></div><div class="n" style="color:var(--yellow-dark);">Keep Leads<br>Coming</div><div class="d">Pulse</div></div>
-    <div class="c blank" style="grid-row:1;grid-column:7;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c blank" style="grid-row:1;grid-column:8;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c" data-station="pulse" style="grid-row:1;grid-column:9;"><div class="s" style="background:var(--yellow);"></div><div class="n" style="color:var(--yellow-dark);">Quarterly<br>Pulse</div><div class="d">Pulse</div></div>
-    <div class="c blank" style="grid-row:1;grid-column:10;"><div class="s" style="background:var(--yellow);"></div></div>
+    <div class="c" data-station="b300" style="grid-row:1;grid-column:2;"><div class="s" style="background:var(--yellow);"></div><div class="n">$300K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="scoreboard" style="grid-row:1;grid-column:3;"><div class="s" style="background:var(--yellow);"></div><div class="n">The Scoreboard</div><div class="d">Reviewed weekly</div></div>
+    <div class="c" data-station="b350" style="grid-row:1;grid-column:4;"><div class="s" style="background:var(--yellow);"></div><div class="n">$350K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="margin" style="grid-row:1;grid-column:5;"><div class="s" style="background:var(--yellow);"></div><div class="n">Margin Held</div><div class="d">Margin a quarter</div></div>
+    <div class="c" data-station="leads" style="grid-row:1;grid-column:6;"><div class="s" style="background:var(--yellow);"></div><div class="n">Keep Leads Coming</div><div class="d">Funded at 10%</div></div>
+    <div class="c" data-station="b400" style="grid-row:1;grid-column:7;"><div class="s" style="background:var(--yellow);"></div><div class="n">$400K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="b450" style="grid-row:1;grid-column:8;"><div class="s" style="background:var(--yellow);"></div><div class="n">$450K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="pulse" style="grid-row:1;grid-column:9;"><div class="s" style="background:var(--yellow);"></div><div class="n">Quarterly Pulse</div><div class="d">Review every quarter</div></div>
+    <div class="c" data-station="gear" style="grid-row:1;grid-column:10;"><div class="s" style="background:var(--yellow);"></div><div class="n">Gear Up</div><div class="d">Second rig in service</div></div>
 
     <!-- ===== LEFT COL (col 1) GREEN / Execute: rows 2-10, stations at pos 12/15/18 (rows 9, 6, 3) ===== -->
-    <div class="c blank" style="grid-row:2;grid-column:1;"><div class="s" style="background:var(--green);"></div></div>
-    <div class="c" data-station="jobs" style="grid-row:3;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">Run the<br>Jobs</div><div class="d">Execute</div></div>
-    <div class="c blank" style="grid-row:4;grid-column:1;"><div class="s" style="background:var(--green);"></div></div>
-    <div class="c blank" style="grid-row:5;grid-column:1;"><div class="s" style="background:var(--green);"></div></div>
-    <div class="c" data-station="gear" style="grid-row:6;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">Gear Up</div><div class="d">Execute</div></div>
-    <div class="c blank" style="grid-row:7;grid-column:1;"><div class="s" style="background:var(--green);"></div></div>
-    <div class="c blank" style="grid-row:8;grid-column:1;"><div class="s" style="background:var(--green);"></div></div>
-    <div class="c" data-station="crew" style="grid-row:9;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">Build the<br>Crew</div><div class="d">Execute</div></div>
-    <div class="c blank" style="grid-row:10;grid-column:1;"><div class="s" style="background:var(--green);"></div></div>
+    <div class="c" data-station="referral" style="grid-row:2;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">Repeat &amp; Referral</div><div class="d">Share of jobs</div></div>
+    <div class="c" data-station="jobs" style="grid-row:3;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">Run the Jobs</div><div class="d">Booked weeks out</div></div>
+    <div class="c" data-station="b200" style="grid-row:4;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">$200K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="b150" style="grid-row:5;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">$150K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="crewjob" style="grid-row:6;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">Crew Runs a Job</div><div class="d">Run without owner</div></div>
+    <div class="c" data-station="crew" style="grid-row:7;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">Build the Crew</div><div class="d">First hire trained</div></div>
+    <div class="c" data-station="b100" style="grid-row:8;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">$100K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="seats" style="grid-row:9;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">Seat Chart</div><div class="d">Org chart drawn</div></div>
+    <div class="c" data-station="b50" style="grid-row:10;grid-column:1;"><div class="s" style="background:var(--green);"></div><div class="n">$50K</div><div class="d">Band check</div></div>
 
     <!-- ===== RIGHT COL (col 11) YELLOW / L4: rows 2-10, stations at pos 32/35/38 (rows 3, 6, 9) ===== -->
-    <div class="c blank" style="grid-row:2;grid-column:11;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c" data-station="band" style="grid-row:3;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n" style="color:var(--yellow-dark);">Hit the<br>Band</div><div class="d">Thrive</div></div>
-    <div class="c blank" style="grid-row:4;grid-column:11;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c blank" style="grid-row:5;grid-column:11;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c" data-station="profit" style="grid-row:6;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n" style="color:var(--yellow-dark);">Bank the<br>Profit</div><div class="d">Thrive</div></div>
-    <div class="c blank" style="grid-row:7;grid-column:11;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c blank" style="grid-row:8;grid-column:11;"><div class="s" style="background:var(--yellow);"></div></div>
-    <div class="c" data-station="levelup" style="grid-row:9;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n" style="color:var(--yellow-dark);">Level Up</div><div class="d">Thrive</div></div>
-    <div class="c blank" style="grid-row:10;grid-column:11;"><div class="s" style="background:var(--yellow);"></div></div>
+    <div class="c" data-station="b550" style="grid-row:2;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n">$550K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="band" style="grid-row:3;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n">Hit the Band</div><div class="d">Held 2+ quarters</div></div>
+    <div class="c" data-station="b600" style="grid-row:4;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n">$600K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="twoweeksaway" style="grid-row:5;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n">Two Weeks Away</div><div class="d">Runs without owner</div></div>
+    <div class="c" data-station="profit" style="grid-row:6;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n">Bank the Profit</div><div class="d">Healthy profit bands</div></div>
+    <div class="c" data-station="b650" style="grid-row:7;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n">$650K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="b700" style="grid-row:8;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n">$700K</div><div class="d">Band check</div></div>
+    <div class="c" data-station="levelup" style="grid-row:9;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n">Level Up</div><div class="d">Next lap planned</div></div>
+    <div class="c" data-station="b750" style="grid-row:10;grid-column:11;"><div class="s" style="background:var(--yellow);"></div><div class="n">$750K<br>Next Level</div><div class="d">L4 done &rarr; L5</div></div>
 
     <!-- ===== BOTTOM ROW (row 11) ORANGE / Strategy: cols 2-10, stations at pos 2/5/8 (cols 9, 6, 3) ===== -->
-    <div class="c" style="grid-row:11;grid-column:2;"><div class="s" style="background:var(--find);"></div><div class="n">Pass $9999<br>Next Level</div><div class="d">Level Up</div></div>
-    <div class="c" data-station="price" style="grid-row:11;grid-column:3;"><div class="s" style="background:var(--find);"></div><div class="n">Price for<br>Profit</div><div class="d">Strategy</div></div>
-    <div class="c blank" style="grid-row:11;grid-column:4;"><div class="s" style="background:var(--find);"></div></div>
-    <div class="c blank" style="grid-row:11;grid-column:5;"><div class="s" style="background:var(--find);"></div></div>
-    <div class="c" data-station="lane" style="grid-row:11;grid-column:6;"><div class="s" style="background:var(--find);"></div><div class="n">Pick Your<br>Lane</div><div class="d">Strategy</div></div>
-    <div class="c blank" style="grid-row:11;grid-column:7;"><div class="s" style="background:var(--find);"></div></div>
-    <div class="c blank" style="grid-row:11;grid-column:8;"><div class="s" style="background:var(--find);"></div></div>
-    <div class="c" data-station="target" style="grid-row:11;grid-column:9;"><div class="s" style="background:var(--find);"></div><div class="n">Set the<br>Target</div><div class="d">Strategy</div></div>
-    <div class="c blank" style="grid-row:11;grid-column:10;"><div class="s" style="background:var(--find);"></div></div>
+    <div class="c" data-station="pass9999" style="grid-row:11;grid-column:2;"><div class="s" style="background:var(--find);"></div><div class="n">Pass $9999<br>Next Level</div><div class="d">L1 band done</div></div>
+    <div class="c" data-station="jobsmonth" style="grid-row:11;grid-column:3;"><div class="s" style="background:var(--find);"></div><div class="n">Jobs per Month</div><div class="d">Jobs a month</div></div>
+    <div class="c" data-station="paidjobs" style="grid-row:11;grid-column:4;"><div class="s" style="background:var(--find);"></div><div class="n">Paid Jobs</div><div class="d">Paid jobs complete</div></div>
+    <div class="c" data-station="close" style="grid-row:11;grid-column:5;"><div class="s" style="background:var(--find);"></div><div class="n">Close the Sale</div><div class="d">Close rate tracked</div></div>
+    <div class="c" data-station="respond" style="grid-row:11;grid-column:6;"><div class="s" style="background:var(--find);"></div><div class="n">Respond to Leads</div><div class="d">Leads answered</div></div>
+    <div class="c" data-station="price" style="grid-row:11;grid-column:7;"><div class="s" style="background:var(--find);"></div><div class="n">Price for Profit</div><div class="d">Priced right</div></div>
+    <div class="c" data-station="lane" style="grid-row:11;grid-column:8;"><div class="s" style="background:var(--find);"></div><div class="n">Pick Your Lane</div><div class="d">Offer sheet locked</div></div>
+    <div class="c" data-station="target" style="grid-row:11;grid-column:9;"><div class="s" style="background:var(--find);"></div><div class="n">Set the Target</div><div class="d">Target written</div></div>
+    <div class="c" data-station="kickoff" style="grid-row:11;grid-column:10;"><div class="s" style="background:var(--find);"></div><div class="n">Owner Kickoff</div><div class="d">First call held</div></div>
 
     <!-- Player piece — L-1 Shield (same flat-top orange shield as outer board) -->
     <div class="player-piece hidden" id="playerPiece">
@@ -1127,7 +1144,7 @@ body {
     </div>
 
     <!-- Game controls — placed INSIDE the inner board's 9x9 interior -->
-    <div class="game-controls" id="gameControls">
+    <div class="game-controls game-controls-floating" id="gameControls">
       <div class="game-controls-title">Walk the Lap</div>
       <div class="game-controls-row">
         <button type="button" class="game-btn primary" onclick="placePlayer()" id="placeBtn">Place Player</button>
@@ -1142,7 +1159,11 @@ body {
 
   </div><!-- end .inner-board -->
   </div><!-- end .inner-board-frame -->
-  <div class="inner-board-caption">11&times;11 grid &middot; 4 corners + 12 stations + 24 blanks &middot; click a station for its title deed</div>
+  <div class="outside-label outside-side outside-right" style="color:var(--yellow);font-size:15px;letter-spacing:6px;">T C P &nbsp; D E A L E R &nbsp; P R O</div>
+  </div><!-- end .board-main-row -->
+  <div class="outside-label outside-bottom" style="color:var(--find);font-size:14px;letter-spacing:5px;">I - B U S I N E S S &nbsp; O W N E R &nbsp; P R O G R A M</div>
+  <div class="inner-board-caption">11&times;11 grid &middot; 4 level-check corners &middot; 36 proof squares &middot; click any square or corner to open its card</div>
+  <div class="b2-legend"><span><i style="background:var(--find);"></i>Orange &mdash; Incredible Business Owner Program (Strategy, L1 $0&ndash;$10K)</span><span><i style="background:var(--green);"></i>Green &mdash; Execute (L2)</span><span><i style="background:var(--yellow);"></i>Yellow &mdash; Pulse (L3) &amp; Thrive (L4)</span><span><i style="background:linear-gradient(135deg,var(--red),var(--red-light));"></i>Corners &mdash; level checks</span><span><i style="background:#ccc;"></i>$ squares &mdash; band checkpoints from the level strips</span></div>
 
   </div><!-- end .inner-board-outer -->
 
@@ -1222,7 +1243,7 @@ body {
 <!-- ==================== LINES TAB ==================== -->
 <div id="tab-lines" class="tab-content">
 <div class="lines-wrap" id="linesZone">
-<div class="upd-bar"><span class="ub-tag">Updates Needed</span><span class="ub-txt">Changes made on this map that still need a matching update in the source sheets or HubSpot are tracked in one log. <b>11 open &middot; 1 blocked</b> — the four that matter: six square renames the sheets still carry under their old names, four sections with zero asset rows (the six blank cards), the Agreement wording, and Launch T-90. Blocked: HubSpot never reconnected, so no map label has been verified against live CRM stages.</span><a href="https://docs.google.com/spreadsheets/d/1uRe55oQ8kaPkN0TygXpEUr7xpgkLTRmwqxi_s_W89oY/edit" target="_blank" rel="noopener">Updates Needed Sheet &#8599;</a></div>
+<div class="upd-bar"><span class="ub-tag">Updates Needed</span><span class="ub-txt">Changes made on this map that still need a matching update in the source sheets or HubSpot are tracked in one log. <b>12 open &middot; 1 blocked</b> — the four that matter: the Board Catalog sheet needs the new &ldquo;Board 2 &mdash; Incredible Business Owner Program (Orange)&rdquo; line and none of Board 2's 40 square names is logged in either sheet, six square renames the sheets still carry under their old names, four sections with zero asset rows (the six blank cards), and Launch T-90. Blocked: HubSpot never reconnected, so no map label has been verified against live CRM stages.</span><a href="https://docs.google.com/spreadsheets/d/1uRe55oQ8kaPkN0TygXpEUr7xpgkLTRmwqxi_s_W89oY/edit" target="_blank" rel="noopener">Updates Needed Sheet &#8599;</a></div>
 <div class="section-head">Overview: The Revenue Process</div>
 <div class="line-bulb">
   <!-- Dome: branches at top -->
@@ -1359,6 +1380,20 @@ body {
   <div class="space space-corner" style="background:linear-gradient(135deg,#4a9fd5,var(--blue));"><div class="sp-name">CLIENT</div><div class="sp-detail">Coaching Commitment<br>Agreement</div></div>
 </div>
 
+<div class="section-head"><span class="sh-tag" style="background:linear-gradient(135deg,var(--find),var(--find-light));">BOARD 2</span> Incredible Business Owner Program &mdash; I-Market (GO) &rarr; L2 Contractor</div>
+<div class="line-row">
+  <div class="space space-corner" style="background:linear-gradient(135deg,var(--red),var(--red-light));"><div class="sp-name">I-Market</div><div class="sp-detail">GO</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--find);"></div><div class="sp-name">Owner Kickoff</div><div class="sp-detail">First call held</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--find);"></div><div class="sp-name">Set the Target</div><div class="sp-detail">Target written</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--find);"></div><div class="sp-name">Pick Your Lane</div><div class="sp-detail">Offer sheet locked</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--find);"></div><div class="sp-name">Price for Profit</div><div class="sp-detail">Priced right</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--find);"></div><div class="sp-name">Respond to Leads</div><div class="sp-detail">Leads answered</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--find);"></div><div class="sp-name">Close the Sale</div><div class="sp-detail">Close rate tracked</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--find);"></div><div class="sp-name">Paid Jobs</div><div class="sp-detail">Paid jobs complete</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--find);"></div><div class="sp-name">Jobs per Month</div><div class="sp-detail">Jobs a month</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--find);"></div><div class="sp-name">Pass $9999<br>Next Level</div><div class="sp-detail">L1 band done</div></div><div class="line-arrow">&rarr;</div><div class="space space-corner" style="background:linear-gradient(135deg,#1b8745,var(--green));"><div class="sp-name">L2 Contractor</div><div class="sp-detail">$10K&ndash;$250K</div></div>
+</div>
+<div class="section-head"><span class="sh-tag" style="background:linear-gradient(135deg,var(--dark),var(--dark2));">BOARD 2</span> Proof Squares &mdash; Execute (L2) &middot; Pulse (L3) &middot; Thrive (L4)</div>
+<div class="line-row">
+  <div class="space space-corner" style="background:linear-gradient(135deg,#1b8745,var(--green));"><div class="sp-name">L2 Contractor</div><div class="sp-detail">$10K&ndash;$250K</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--green);"></div><div class="sp-name">$50K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--green);"></div><div class="sp-name">Seat Chart</div><div class="sp-detail">Org chart drawn</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--green);"></div><div class="sp-name">$100K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--green);"></div><div class="sp-name">Build the Crew</div><div class="sp-detail">First hire trained</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--green);"></div><div class="sp-name">Crew Runs a Job</div><div class="sp-detail">Run without owner</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--green);"></div><div class="sp-name">$150K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--green);"></div><div class="sp-name">$200K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--green);"></div><div class="sp-name">Run the Jobs</div><div class="sp-detail">Booked weeks out</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--green);"></div><div class="sp-name">Repeat &amp; Referral</div><div class="sp-detail">Share of jobs</div></div><div class="line-arrow">&rarr;</div><div class="space space-corner" style="background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="sp-name">L3 Dealer</div><div class="sp-detail">$250K&ndash;$500K</div></div>
+</div>
+<div class="line-row">
+  <div class="space space-corner" style="background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="sp-name">L3 Dealer</div><div class="sp-detail">$250K&ndash;$500K</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">$300K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">The Scoreboard</div><div class="sp-detail">Reviewed weekly</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">$350K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">Margin Held</div><div class="sp-detail">Margin a quarter</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">Keep Leads Coming</div><div class="sp-detail">Funded at 10%</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">$400K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">$450K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">Quarterly Pulse</div><div class="sp-detail">Review every quarter</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">Gear Up</div><div class="sp-detail">Second rig in service</div></div><div class="line-arrow">&rarr;</div><div class="space space-corner" style="background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="sp-name">L4 Dealer Pro</div><div class="sp-detail">$500K&ndash;$750K</div></div>
+</div>
+<div class="line-row">
+  <div class="space space-corner" style="background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="sp-name">L4 Dealer Pro</div><div class="sp-detail">$500K&ndash;$750K</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">$550K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">Hit the Band</div><div class="sp-detail">Held 2+ quarters</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">$600K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">Two Weeks Away</div><div class="sp-detail">Runs without owner</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">Bank the Profit</div><div class="sp-detail">Healthy profit bands</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">$650K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">$700K</div><div class="sp-detail">Band check</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">Level Up</div><div class="sp-detail">Next lap planned</div></div><div class="line-arrow">&rarr;</div><div class="space"><div class="sp-stripe" style="background:var(--yellow);"></div><div class="sp-name">$750K<br>Next Level</div><div class="sp-detail">L4 done &rarr; L5</div></div>
+</div>
 <div class="section-head"><span class="sh-tag" style="background:linear-gradient(135deg,var(--blue),var(--blue-light));">GROWTH</span> Shield Path L1&ndash;L5</div>
 <div class="seat-row"><div class="seat-badge" style="background:linear-gradient(135deg,var(--red),var(--red-light));"><span class="seat-abbr">CSA</span><span class="seat-name">Success Advocate</span></div><div class="seat-badge" style="background:linear-gradient(135deg,var(--green),var(--green-light));"><span class="seat-abbr">CCI</span><span class="seat-name">Certified Coatings Instructor</span></div><div class="seat-badge" style="background:linear-gradient(135deg,var(--red),var(--red-light));"><span class="seat-abbr">SUCCESS TEAM</span></div></div>
 <div class="line-row">
@@ -1504,6 +1539,9 @@ body {
       <div class="rent-row hotel"><span class="lbl">With Hotel</span><span class="val" id="deed-hotel">TBD</span></div>
     </div>
     <div class="mort" id="deed-mort-line">Mortgage Value <strong id="deed-mort">TBD</strong> &middot; Houses <strong id="deed-housecost">TBD</strong> ea</div>
+    <div class="deed-proof" id="deed-proof"><span class="dp-lbl">Proof to show</span><span class="dp-val" id="deed-proof-val"></span></div>
+    <div class="deed-block" id="deed-words"><span class="db-lbl">In Joe's words</span><div class="db-body" id="deed-words-body"></div></div>
+    <div class="deed-block" id="deed-canon"><span class="db-lbl">From the Canon</span><div class="db-body" id="deed-canon-body"></div></div>
     <div class="note" id="deed-note">Vision-stage values. To be priced in next session.</div>
     <div class="deed-assets" id="deed-assets"></div>
   </div>
@@ -1511,7 +1549,7 @@ body {
 
 <div class="footer">
   <div class="brands">The Concrete Protector &bull; Warrior Equipment &bull; Sanitred &bull; Scientific Concrete Polishing</div>
-  Proven Process Dream Map &middot; v7.7 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-12 ET &middot; v7.7: I-Market IS the corner (row 11, col 11) and it is RED; the square to its left is the plain orange square it was before. The L-1 shield carried on the first lap stays orange. v7.6: red was on I-Market one square left of the corner</div>
+  Proven Process Dream Map &middot; v8.0 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-13 ET &middot; v8.0 (Board 2 Build Plan v1-2): Board 2 becomes a board of proof squares. All 40 cells -- 36 squares + 4 level-check corners -- carry a proof the client shows and open the title-deed card; the bottom side is the Incredible Business Owner Program in orange, mirroring how Part 1 lays out Discovery, with an orange watermark across row 10 and side labels outside the board (TCP Dealer, Flooring Installation Company, TCP Dealer Pro). The 12 authored stations keep their ladder text; every other square hides those rows rather than show an unsourced value. New wording ships flagged "draft wording, pending review" -- Joe has not approved it. Part 1 and Part 3 unchanged.</div>
 
 <script>
 /* ===== TITLE-DEED MODAL ===== */
@@ -1707,6 +1745,7 @@ body {
     });
     box.innerHTML = h + srcs;
   }
+  window.renderAssets = renderAssets;
 
   function openDeed(cell) {
     const nameEl  = cell.querySelector('.n');
@@ -2054,28 +2093,694 @@ function switchTab(tab) {
 
   const SIDE_FAMILY = { orange:'c-orange', green:'c-green', yellow:'c-yellow', red:'c-red' };
 
+  /* ===== BOARD 2 AS A PROOF BOARD (Board 2 Build Plan v1-2, 2026-12-12) =====
+     All 40 cells -- 36 squares + 4 level-check corners -- carry a proof the client
+     shows, and all 40 open the same title-deed pop-up Part 1 squares open.
+     The 12 original stations keep their authored ladder text: it still lives in
+     innerStations above and is merged in by id below, so nothing authored is retyped. */
+  const BOARD2 = [
+    {
+      "pos": 0,
+      "row": 11,
+      "col": 11,
+      "era": "GO",
+      "kind": "corner",
+      "id": "imarket",
+      "name": "I-Market",
+      "proof": "Entry square, where the piece is placed. Proposed check: I-Market live and leads on.",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "Incredible Marketing System (I-MARKET)",
+        "Deal 4, Step 7: I-Marketing Launch (Leads On)"
+      ]
+    },
+    {
+      "pos": 1,
+      "row": 11,
+      "col": 10,
+      "era": "Strategy",
+      "kind": "program",
+      "id": "kickoff",
+      "name": "Owner Kickoff",
+      "proof": "First coaching call held and the coaching rhythm is on the calendar",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 2,
+      "row": 11,
+      "col": 9,
+      "era": "Strategy",
+      "kind": "station",
+      "id": "target",
+      "name": "Set the Target",
+      "proof": "This lap's revenue target written and quarterly milestones set",
+      "status": "draft",
+      "words": [
+        "And then what does it take to get that? And you go on and on, well if I want that, what does it take to get that? And you just dial it down until you get to a very low target."
+      ],
+      "canon": [
+        "I-BOS install order: Dream, Seats, Words, Processes, Numbers, Rhythm, Tools"
+      ]
+    },
+    {
+      "pos": 3,
+      "row": 11,
+      "col": 8,
+      "era": "Strategy",
+      "kind": "station",
+      "id": "lane",
+      "name": "Pick Your Lane",
+      "proof": "Offer sheet locked",
+      "status": "draft",
+      "words": [
+        "Take the class, then choose your product and service offerings you want to take to the market.",
+        "And this is the concept of dialing in to your target market."
+      ],
+      "canon": []
+    },
+    {
+      "pos": 4,
+      "row": 11,
+      "col": 7,
+      "era": "Strategy",
+      "kind": "station",
+      "id": "price",
+      "name": "Price for Profit",
+      "proof": "Every quote priced right; margin on the last [x] jobs at [x]%",
+      "status": "draft",
+      "words": [
+        "Don't let your material cost go over 35"
+      ],
+      "canon": [
+        "Lead to Project stop: Build the price from the work"
+      ]
+    },
+    {
+      "pos": 5,
+      "row": 11,
+      "col": 6,
+      "era": "Strategy",
+      "kind": "program",
+      "id": "respond",
+      "name": "Respond to Leads",
+      "proof": "Every lead answered to the Respond standard: live when possible, 7 minutes when staffed",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "Respond standard: answer live when possible; digital response in seven minutes when staffed, seven business hours when unstaffed",
+        "Lead to Project stop: Own the lead"
+      ]
+    },
+    {
+      "pos": 6,
+      "row": 11,
+      "col": 5,
+      "era": "Strategy",
+      "kind": "program",
+      "id": "close",
+      "name": "Close the Sale",
+      "proof": "Close rate tracked: [x]% of estimates sold",
+      "status": "draft",
+      "words": [
+        "All of this matters in closing. The way your quote looks, it matters.",
+        "Start with the high one and work your way down."
+      ],
+      "canon": [
+        "Lead to Project stop: Write present and follow up"
+      ]
+    },
+    {
+      "pos": 7,
+      "row": 11,
+      "col": 4,
+      "era": "Strategy",
+      "kind": "program",
+      "id": "paidjobs",
+      "name": "Paid Jobs",
+      "proof": "[number] paid jobs complete after the first job",
+      "status": "draft",
+      "words": [
+        "We take those projects, We finish them, and we turn them into money.",
+        "Four, earn, launch marketing, win the work, and complete a paid job."
+      ],
+      "canon": [
+        "Deal 4, Step 9: First Job (First $)",
+        "Lead to Project stop: Hand the sold job to production"
+      ]
+    },
+    {
+      "pos": 8,
+      "row": 11,
+      "col": 3,
+      "era": "Strategy",
+      "kind": "program",
+      "id": "jobsmonth",
+      "name": "Jobs per Month",
+      "proof": "[x] jobs a month, 3 months in a row",
+      "status": "draft",
+      "words": [
+        "So thirty-three leads turns into ten rides turns into six jobs."
+      ],
+      "canon": []
+    },
+    {
+      "pos": 9,
+      "row": 11,
+      "col": 2,
+      "era": "Strategy",
+      "kind": "band",
+      "id": "pass9999",
+      "name": "Pass $9999<br>Next Level",
+      "proof": "Reached $10K in revenue: the L1 band is done",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "L1 Entry -> L1 Product User $0-$10K"
+      ]
+    },
+    {
+      "pos": 10,
+      "row": 11,
+      "col": 1,
+      "era": "L2 check",
+      "kind": "corner",
+      "id": "l2",
+      "name": "L2 Contractor",
+      "proof": "Level check: reached $10K. Band $10K-$250K. Shield turns L-2 green.",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "L2 Contractor $10K-$250K",
+        "L2 band strip: $50K / $100K / $150K / $200K / $250K / NEXT LEVEL"
+      ]
+    },
+    {
+      "pos": 11,
+      "row": 10,
+      "col": 1,
+      "era": "Execute",
+      "kind": "band",
+      "id": "b50",
+      "name": "$50K",
+      "proof": "Reached $50K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "L2 band strip: $50K / $100K / $150K / $200K / $250K / NEXT LEVEL"
+      ]
+    },
+    {
+      "pos": 12,
+      "row": 9,
+      "col": 1,
+      "era": "Execute",
+      "kind": "proof",
+      "id": "seats",
+      "name": "Seat Chart",
+      "proof": "Org chart drawn: every seat named, one person per seat",
+      "status": "draft",
+      "words": [
+        "So it's structure first, and people next.",
+        "Two people cannot sit in the same seat or we get uncomfortable."
+      ],
+      "canon": [
+        "I-BOS install order: Dream, Seats, Words, Processes, Numbers, Rhythm, Tools"
+      ]
+    },
+    {
+      "pos": 13,
+      "row": 8,
+      "col": 1,
+      "era": "Execute",
+      "kind": "band",
+      "id": "b100",
+      "name": "$100K",
+      "proof": "Reached $100K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "L2 band strip: $50K / $100K / $150K / $200K / $250K / NEXT LEVEL"
+      ]
+    },
+    {
+      "pos": 14,
+      "row": 7,
+      "col": 1,
+      "era": "Execute",
+      "kind": "station",
+      "id": "crew",
+      "name": "Build the Crew",
+      "proof": "First hire in the right seat, trained on the work",
+      "status": "sourced",
+      "words": [
+        "So it's structure first, and people next."
+      ],
+      "canon": []
+    },
+    {
+      "pos": 15,
+      "row": 6,
+      "col": 1,
+      "era": "Execute",
+      "kind": "proof",
+      "id": "crewjob",
+      "name": "Crew Runs a Job",
+      "proof": "A job run start to finish without the owner on site",
+      "status": "draft",
+      "words": [
+        "Tech 1 is the eyeballs that owns my finishing and probably is getting my customer reviews."
+      ],
+      "canon": []
+    },
+    {
+      "pos": 16,
+      "row": 5,
+      "col": 1,
+      "era": "Execute",
+      "kind": "band",
+      "id": "b150",
+      "name": "$150K",
+      "proof": "Reached $150K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "L2 band strip: $50K / $100K / $150K / $200K / $250K / NEXT LEVEL"
+      ]
+    },
+    {
+      "pos": 17,
+      "row": 4,
+      "col": 1,
+      "era": "Execute",
+      "kind": "band",
+      "id": "b200",
+      "name": "$200K",
+      "proof": "Reached $200K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "L2 band strip: $50K / $100K / $150K / $200K / $250K / NEXT LEVEL"
+      ]
+    },
+    {
+      "pos": 18,
+      "row": 3,
+      "col": 1,
+      "era": "Execute",
+      "kind": "station",
+      "id": "jobs",
+      "name": "Run the Jobs",
+      "proof": "Booked weeks out",
+      "status": "draft",
+      "words": [
+        "we move requests to quotes. We move quotes to jobs, jobs to invoices. Invoices to paid."
+      ],
+      "canon": [
+        "Deal 4, Step 8: I-BOS Training (Run the Biz)"
+      ]
+    },
+    {
+      "pos": 19,
+      "row": 2,
+      "col": 1,
+      "era": "Execute",
+      "kind": "proof",
+      "id": "referral",
+      "name": "Repeat &amp; Referral",
+      "proof": "[x]% of jobs come from repeat and referral customers",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 20,
+      "row": 1,
+      "col": 1,
+      "era": "L3 check",
+      "kind": "corner",
+      "id": "l3",
+      "name": "L3 Dealer",
+      "proof": "Level check: reached $250K. Band $250K-$500K. Shield turns L-3 yellow.",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "L3 Dealer $250K-$500K",
+        "Level 3, Dealer, starts at $250,000"
+      ]
+    },
+    {
+      "pos": 21,
+      "row": 1,
+      "col": 2,
+      "era": "Pulse",
+      "kind": "band",
+      "id": "b300",
+      "name": "$300K",
+      "proof": "Reached $300K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 22,
+      "row": 1,
+      "col": 3,
+      "era": "Pulse",
+      "kind": "station",
+      "id": "scoreboard",
+      "name": "The Scoreboard",
+      "proof": "Numbers reviewed weekly",
+      "status": "draft",
+      "words": [
+        "We're a higher level set of numbers, but no more than six or seven numbers to run the whole company."
+      ],
+      "canon": [
+        "I-BOS install order: ... Numbers, Rhythm ...",
+        "Leadership verbs: Count -> Accountability"
+      ]
+    },
+    {
+      "pos": 23,
+      "row": 1,
+      "col": 4,
+      "era": "Pulse",
+      "kind": "band",
+      "id": "b350",
+      "name": "$350K",
+      "proof": "Reached $350K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 24,
+      "row": 1,
+      "col": 5,
+      "era": "Pulse",
+      "kind": "proof",
+      "id": "margin",
+      "name": "Margin Held",
+      "proof": "Gross margin at [x]% for a full quarter",
+      "status": "draft",
+      "words": [
+        "35 to 45 percent is the gross target for a flooring store"
+      ],
+      "canon": []
+    },
+    {
+      "pos": 25,
+      "row": 1,
+      "col": 6,
+      "era": "Pulse",
+      "kind": "station",
+      "id": "leads",
+      "name": "Keep Leads Coming",
+      "proof": "Marketing account funded at 10% of revenue, with a 3-month reserve",
+      "status": "sourced",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 26,
+      "row": 1,
+      "col": 7,
+      "era": "Pulse",
+      "kind": "band",
+      "id": "b400",
+      "name": "$400K",
+      "proof": "Reached $400K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 27,
+      "row": 1,
+      "col": 8,
+      "era": "Pulse",
+      "kind": "band",
+      "id": "b450",
+      "name": "$450K",
+      "proof": "Reached $450K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 28,
+      "row": 1,
+      "col": 9,
+      "era": "Pulse",
+      "kind": "station",
+      "id": "pulse",
+      "name": "Quarterly Pulse",
+      "proof": "Quarterly review held every quarter",
+      "status": "draft",
+      "words": [
+        "A seven-day commitment is called a to-do. A 90-day commitment is called a rock."
+      ],
+      "canon": [
+        "I-BOS install order: ... Numbers, Rhythm ..."
+      ]
+    },
+    {
+      "pos": 29,
+      "row": 1,
+      "col": 10,
+      "era": "Pulse",
+      "kind": "station",
+      "id": "gear",
+      "name": "Gear Up",
+      "proof": "A second full rig in service for the next crew",
+      "status": "draft",
+      "words": [
+        "one truck, one trailer, one set of equipment, and you multiply it."
+      ],
+      "canon": [
+        "Deal 4, Step 6: Equipment Set Up (Gear In), so the first rig is in before Board 2 starts"
+      ]
+    },
+    {
+      "pos": 30,
+      "row": 1,
+      "col": 11,
+      "era": "L4 check",
+      "kind": "corner",
+      "id": "l4",
+      "name": "L4 Dealer Pro",
+      "proof": "Level check: reached $500K. Band $500K-$750K. Shield turns L-4.",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "L4 Dealer Pro $500K-$750K"
+      ]
+    },
+    {
+      "pos": 31,
+      "row": 2,
+      "col": 11,
+      "era": "Thrive",
+      "kind": "band",
+      "id": "b550",
+      "name": "$550K",
+      "proof": "Reached $550K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 32,
+      "row": 3,
+      "col": 11,
+      "era": "Thrive",
+      "kind": "station",
+      "id": "band",
+      "name": "Hit the Band",
+      "proof": "Band held 2+ quarters",
+      "status": "draft",
+      "words": [
+        "By the end of your 36th month, you should be well over 750, if not that million dollar mark."
+      ],
+      "canon": []
+    },
+    {
+      "pos": 33,
+      "row": 4,
+      "col": 11,
+      "era": "Thrive",
+      "kind": "band",
+      "id": "b600",
+      "name": "$600K",
+      "proof": "Reached $600K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 34,
+      "row": 5,
+      "col": 11,
+      "era": "Thrive",
+      "kind": "proof",
+      "id": "twoweeksaway",
+      "name": "Two Weeks Away",
+      "proof": "The business runs two weeks without the owner",
+      "status": "draft",
+      "words": [
+        "So we're going to systemize the predictable so you can humanize the exceptions."
+      ],
+      "canon": []
+    },
+    {
+      "pos": 35,
+      "row": 6,
+      "col": 11,
+      "era": "Thrive",
+      "kind": "station",
+      "id": "profit",
+      "name": "Bank the Profit",
+      "proof": "Healthy profit bands",
+      "status": "draft",
+      "words": [
+        "the only purpose of a business is to make money or profits and give it back to the people who invested into it."
+      ],
+      "canon": []
+    },
+    {
+      "pos": 36,
+      "row": 7,
+      "col": 11,
+      "era": "Thrive",
+      "kind": "band",
+      "id": "b650",
+      "name": "$650K",
+      "proof": "Reached $650K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 37,
+      "row": 8,
+      "col": 11,
+      "era": "Thrive",
+      "kind": "band",
+      "id": "b700",
+      "name": "$700K",
+      "proof": "Reached $700K in revenue",
+      "status": "draft",
+      "words": [],
+      "canon": []
+    },
+    {
+      "pos": 38,
+      "row": 9,
+      "col": 11,
+      "era": "Thrive",
+      "kind": "station",
+      "id": "levelup",
+      "name": "Level Up",
+      "proof": "Next lap planned (at L5: stay, clone L6 or supply hub L7)",
+      "status": "draft",
+      "words": [
+        "Before expanding, one is this operation profitable? Two, can your team repeat it? Three, do you want to scale it?"
+      ],
+      "canon": [
+        "At L5: choose the fork - stay / clone (L6) / supply hub (L7)"
+      ]
+    },
+    {
+      "pos": 39,
+      "row": 10,
+      "col": 11,
+      "era": "Thrive",
+      "kind": "band",
+      "id": "b750",
+      "name": "$750K<br>Next Level",
+      "proof": "Reached $750K: L4 is done, on to L5 Certified on Board 3",
+      "status": "draft",
+      "words": [],
+      "canon": [
+        "L5 Certified $750K-$1.25M"
+      ]
+    }
+  ];
+
+  // The 12 stations' rent/h1-h4/hotel/mortgage come straight from innerStations.
+  BOARD2.forEach(function(sq) {
+    const legacy = innerStations.find(x => x.id === sq.id);
+    if (legacy) { ['rent','h1','h2','h3','h4','hotel','mortgage'].forEach(function(f) { sq[f] = legacy[f]; }); }
+  });
+  const B2_AT_POS = {}; BOARD2.forEach(function(sq) { B2_AT_POS[sq.pos] = sq; });
+  const B2_BY_ID  = {}; BOARD2.forEach(function(sq) { B2_BY_ID[sq.id]  = sq; });
+  const SIDE_LABEL = { 'Strategy':'I-Business Owner Program', 'Execute':'Flooring Installation Company',
+                       'Pulse':'TCP Dealer', 'Thrive':'TCP Dealer Pro' };
+  const ERA_FAMILY = { 'Strategy':'c-orange', 'Execute':'c-green', 'Pulse':'c-yellow', 'Thrive':'c-yellow' };
+  const CORNER_BAND = { 'l2':'$10K\u2013$250K', 'l3':'$250K\u2013$500K', 'l4':'$500K\u2013$750K' };
+  // Derived from BOARD2 so the board and the read-outs can never drift apart.
+  const STATION_AT_POS = {};
+  BOARD2.forEach(function(sq) { if (sq.kind !== 'corner') STATION_AT_POS[sq.pos] = sq.id; });
+  const CORNER_AT_POS = {};
+  BOARD2.forEach(function(sq) { if (sq.kind === 'corner') CORNER_AT_POS[sq.pos] = (sq.id === 'imarket' ? 'I-Market (GO)' : sq.name); });
+
   function openInnerDeed(stationId) {
-    const s = innerStations.find(x => x.id === stationId);
+    const s = B2_BY_ID[stationId];
     if (!s) return;
+    const isCorner  = s.kind === 'corner';
+    const isStation = s.kind === 'station';
+    const CORNER_FAMILY = { imarket:'c-red', l2:'c-green', l3:'c-yellow', l4:'c-yellow' };
     const card = document.getElementById('deedCard');
-    card.className = 'deed ' + (SIDE_FAMILY[s.side] || 'c-cream');
-    document.getElementById('deed-name').textContent     = s.name;
-    document.getElementById('deed-sub').textContent      = s.era + ' · ' + s.side.charAt(0).toUpperCase() + s.side.slice(1);
-    document.getElementById('deed-rent').textContent     = s.rent;
-    document.getElementById('deed-h1').textContent       = s.h1;
-    document.getElementById('deed-h2').textContent       = s.h2;
-    document.getElementById('deed-h3').textContent       = s.h3;
-    document.getElementById('deed-h4').textContent       = s.h4;
-    document.getElementById('deed-hotel').textContent    = s.hotel;
-    document.getElementById('deed-mort').textContent     = s.mortgage;
-    document.getElementById('deed-housecost').textContent = (s.status === 'sourced') ? 'Sourced' : 'Draft';
-    document.getElementById('deed-note').textContent     = (s.status === 'sourced')
-      ? 'Part 2 · L2 Growth Path · sourced from TCP docs.'
-      : 'Part 2 · L2 Growth Path · draft wording, pending review.';
-    { const rt=document.getElementById('deed-rent-table'); if(rt) rt.style.display='';
-      const ml=document.getElementById('deed-mort-line');  if(ml) ml.style.display='';
-      const nt=document.getElementById('deed-note');       if(nt) nt.style.display=''; }
-    { const b=document.getElementById('deed-assets'); if(b) b.innerHTML=''; }
+    card.className = 'deed ' + (isCorner ? CORNER_FAMILY[s.id] : (ERA_FAMILY[s.era] || 'c-cream'));
+
+    document.getElementById('deed-name').innerHTML = s.name;
+    let sub;
+    if (s.id === 'imarket')  sub = 'GO \u00b7 start of the I-Business Owner Program';
+    else if (isCorner)       sub = CORNER_BAND[s.id] + ' \u00b7 level check';
+    else                     sub = s.era + ' \u00b7 ' + (SIDE_LABEL[s.era] || '');
+    document.getElementById('deed-sub').textContent = sub;
+
+    document.getElementById('deed-proof-val').textContent = s.proof;
+
+    // Joe's own words. Nothing is invented: an empty list says so out loud.
+    const wb = document.getElementById('deed-words-body');
+    wb.innerHTML = (s.words && s.words.length)
+      ? s.words.map(function(w) { return '<p>\u201c' + w + '\u201d</p>'; }).join('')
+      : '<p class="needs">Not found in the Knowledge Warehouse. Needs Joe.</p>';
+
+    const cb = document.getElementById('deed-canon');
+    if (s.canon && s.canon.length) {
+      cb.style.display = '';
+      document.getElementById('deed-canon-body').innerHTML =
+        s.canon.map(function(c) { return '<p>' + c + '</p>'; }).join('');
+    } else { cb.style.display = 'none'; }
+
+    // The ladder rows belong to the 12 authored stations only. Everywhere else they
+    // stay hidden rather than show a value nobody sourced (Joe's ruling, Sept 12).
+    if (isStation) {
+      document.getElementById('deed-rent').textContent      = s.rent;
+      document.getElementById('deed-h1').textContent        = s.h1;
+      document.getElementById('deed-h2').textContent        = s.h2;
+      document.getElementById('deed-h3').textContent        = s.h3;
+      document.getElementById('deed-h4').textContent        = s.h4;
+      document.getElementById('deed-hotel').textContent     = s.hotel;
+      document.getElementById('deed-mort').textContent      = s.mortgage;
+      document.getElementById('deed-housecost').textContent = (s.status === 'sourced') ? 'Sourced' : 'Draft';
+    }
+    { const rt=document.getElementById('deed-rent-table'); if(rt) rt.style.display = isStation ? '' : 'none';
+      const ml=document.getElementById('deed-mort-line');  if(ml) ml.style.display = isStation ? '' : 'none'; }
+
+    { const nt=document.getElementById('deed-note');
+      if(nt){ nt.style.display='';
+        nt.textContent = (s.status === 'sourced')
+          ? 'Board 2 \u00b7 sourced from TCP docs.'
+          : 'Board 2 \u00b7 draft wording, pending review.'; } }
+
+    // Same sheet block Part 1 shows. None of the 40 names is logged yet, so it
+    // honestly reports that rather than inventing rows.
+    if (window.renderAssets) window.renderAssets(s.name.replace(/<br>/g,' '), '');
     document.getElementById('deedModal').classList.add('open');
   }
   window.openInnerDeed = openInnerDeed;
@@ -2086,8 +2791,7 @@ function switchTab(tab) {
     innerGrid.addEventListener('click', function(e) {
       const cell = e.target.closest('.c[data-station]');
       if (!cell) return;
-      if (cell.classList.contains('blank') || cell.classList.contains('cn')) return;
-      openInnerDeed(cell.dataset.station);
+      openInnerDeed(cell.dataset.station);   // every cell opens, corners included
     });
   }
 
@@ -2103,8 +2807,6 @@ function switchTab(tab) {
     30:[1,11],
     31:[2,11], 32:[3,11], 33:[4,11], 34:[5,11], 35:[6,11], 36:[7,11], 37:[8,11], 38:[9,11], 39:[10,11]
   };
-  const STATION_AT_POS = { 2:'target', 5:'lane', 8:'price', 12:'crew', 15:'gear', 18:'jobs', 22:'scoreboard', 25:'leads', 28:'pulse', 32:'band', 35:'profit', 38:'levelup' };
-  const CORNER_AT_POS  = { 0:'I-Market (GO)', 10:'L2 Contractor', 20:'L3 Dealer', 30:'L4 Dealer Pro' };
 
   /* Shield morphs as it rounds each LEVEL corner (Joe 2026-07-29). Corner positions come straight
      from POS_MAP: 0=[11,11] GO, 10=[11,1] L2, 20=[1,1] L3, 30=[1,11] L4. The colour follows the
@@ -2156,20 +2858,14 @@ function switchTab(tab) {
   function updateLabel() {
     if (!posLabel) return;
     if (playerPos < 0) { posLabel.textContent = 'Player not placed'; return; }
-    const stationId = STATION_AT_POS[playerPos];
-    const corner = CORNER_AT_POS[playerPos];
-    if (stationId) {
-      const s = innerStations.find(x => x.id === stationId);
-      posLabel.textContent = 'On: ' + s.name + '  (' + s.era + ')';
-    } else if (corner) {
-      posLabel.textContent = 'On: ' + corner + '  (corner)';
-    } else {
-      posLabel.textContent = 'On: blank space  (pos ' + playerPos + ')';
-    }
+    const sq = B2_AT_POS[playerPos];
+    if (!sq) { posLabel.textContent = 'On: pos ' + playerPos; return; }
+    const plain = sq.name.replace(/<br>/g, ' ');
+    posLabel.textContent = 'On: ' + plain + '  (' + sq.era + ')  \u00b7  Proof: ' + sq.proof;
   }
 
   function updateButtons() {
-    const onStation = playerPos >= 0 && STATION_AT_POS[playerPos];
+    const onStation = playerPos >= 0 && !!B2_AT_POS[playerPos];   // every cell has a card
     if (placeBtn)  placeBtn.disabled  = playerPos >= 0;
     if (moveBtn)   moveBtn.disabled   = playerPos < 0;
     if (revealBtn) revealBtn.disabled = !onStation;
@@ -2193,8 +2889,8 @@ function switchTab(tab) {
   };
 
   window.revealCurrent = function() {
-    const stationId = STATION_AT_POS[playerPos];
-    if (stationId) openInnerDeed(stationId);
+    const sq = B2_AT_POS[playerPos];
+    if (sq) openInnerDeed(sq.id);   // corners reveal too
   };
 
   window.resetPlayer = function() {
