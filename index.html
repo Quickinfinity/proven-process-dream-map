@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proven Process Dream Map v7.6</title>
+<title>Proven Process Dream Map v7.7</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -666,7 +666,7 @@ body {
 <div class="header">
   <h1>Proven Process Dream Map</h1>
   <div class="tagline">Revenue Journey Architecture</div>
-  <div class="version">v7.6 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-12 ET &middot; I-Market is red; GO corner back to orange</div>
+  <div class="version">v7.7 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-12 ET &middot; I-Market is the red corner; next square orange again</div>
 </div>
 
 <div class="tabs">
@@ -1072,7 +1072,7 @@ body {
     <div class="c cn" style="grid-row:1;grid-column:1;background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="n" style="color:var(--dark);">L3<br>Dealer</div><div class="d" style="color:rgba(0,0,0,0.55);">$250K&ndash;$500K</div></div>
     <div class="c cn" style="grid-row:1;grid-column:11;background:linear-gradient(135deg,#b8960c,var(--yellow));"><div class="n" style="color:var(--dark);">L4<br>Dealer Pro</div><div class="d" style="color:rgba(0,0,0,0.55);">$500K&ndash;$750K</div></div>
     <div class="c cn" style="grid-row:11;grid-column:1;background:linear-gradient(135deg,#1b8745,var(--green));"><div class="n">L2<br>Contractor</div><div class="d">$10K&ndash;$250K</div></div>
-    <div class="c cn" style="grid-row:11;grid-column:11;background:linear-gradient(135deg,#b8651a,var(--find));"><div class="n">GO</div></div>
+    <div class="c cn" style="grid-row:11;grid-column:11;background:linear-gradient(135deg,var(--red),var(--red-light));"><div class="n">I-Market</div><div class="d">GO</div></div>
 
     <!-- ===== TOP ROW (row 1) YELLOW / Pulse: cols 2-10, stations at pos 22/25/28 (cols 3, 6, 9) ===== -->
     <div class="c blank" style="grid-row:1;grid-column:2;"><div class="s" style="background:var(--yellow);"></div></div>
@@ -1116,7 +1116,7 @@ body {
     <div class="c blank" style="grid-row:11;grid-column:7;"><div class="s" style="background:var(--find);"></div></div>
     <div class="c blank" style="grid-row:11;grid-column:8;"><div class="s" style="background:var(--find);"></div></div>
     <div class="c" data-station="target" style="grid-row:11;grid-column:9;"><div class="s" style="background:var(--find);"></div><div class="n">Set the<br>Target</div><div class="d">Strategy</div></div>
-    <div class="c" style="grid-row:11;grid-column:10;"><div class="s" style="background:var(--red);"></div><div class="n">I-Market</div></div>
+    <div class="c blank" style="grid-row:11;grid-column:10;"><div class="s" style="background:var(--find);"></div></div>
 
     <!-- Player piece — L-1 Shield (same flat-top orange shield as outer board) -->
     <div class="player-piece hidden" id="playerPiece">
@@ -1511,7 +1511,7 @@ body {
 
 <div class="footer">
   <div class="brands">The Concrete Protector &bull; Warrior Equipment &bull; Sanitred &bull; Scientific Concrete Polishing</div>
-  Proven Process Dream Map &middot; v7.6 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-12 ET &middot; v7.6: the RED is on I-Market (row 11, col 10), not on the corner. The GO corner is orange again, back in step with the L-1 shield carried on the first lap. v7.5: I-Market moved one square left of the corner</div>
+  Proven Process Dream Map &middot; v7.7 &middot; C-6-06-TCP &middot; Origin 2026-06-05 &middot; Updated 2026-12-12 ET &middot; v7.7: I-Market IS the corner (row 11, col 11) and it is RED; the square to its left is the plain orange square it was before. The L-1 shield carried on the first lap stays orange. v7.6: red was on I-Market one square left of the corner</div>
 
 <script>
 /* ===== TITLE-DEED MODAL ===== */
@@ -2104,7 +2104,7 @@ function switchTab(tab) {
     31:[2,11], 32:[3,11], 33:[4,11], 34:[5,11], 35:[6,11], 36:[7,11], 37:[8,11], 38:[9,11], 39:[10,11]
   };
   const STATION_AT_POS = { 2:'target', 5:'lane', 8:'price', 12:'crew', 15:'gear', 18:'jobs', 22:'scoreboard', 25:'leads', 28:'pulse', 32:'band', 35:'profit', 38:'levelup' };
-  const CORNER_AT_POS  = { 0:'GO', 10:'L2 Contractor', 20:'L3 Dealer', 30:'L4 Dealer Pro' };
+  const CORNER_AT_POS  = { 0:'I-Market (GO)', 10:'L2 Contractor', 20:'L3 Dealer', 30:'L4 Dealer Pro' };
 
   /* Shield morphs as it rounds each LEVEL corner (Joe 2026-07-29). Corner positions come straight
      from POS_MAP: 0=[11,11] GO, 10=[11,1] L2, 20=[1,1] L3, 30=[1,11] L4. The colour follows the
